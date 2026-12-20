@@ -1,0 +1,13 @@
+{
+  "parts": [
+    {
+      "issues": [],
+      "path": "tests/test_acceptance_01.py"
+    },
+    {
+      "issues": [],
+      "path": "tests/test_acceptance_02.py"
+    }
+  ],
+  "valid": true
+}

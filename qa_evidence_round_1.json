@@ -1,0 +1,55 @@
+{
+  "best_public_passed": 0,
+  "best_qa_pass_rate": 0.6,
+  "best_sha": "c402c7dc3de7ada046a84cd7a9fbdb78d1bfccb4",
+  "candidate_failure_classes": [
+    {
+      "message": "tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_ac_3_10')\n\n    def test_ac_3_1(tmp_path):\n        input_data = f'keo\\nkeo\\ny\\nkeo\\nn\\n'\n        result = run_cli(tmp_path, 'play', 'keo', input=input_data)\n        assert result.returncode == 0\n        score_file = tmp_path / 'score.json'\n        assert score_file.exists()\n        content = json.loads(score_file.read_text())\n        assert 'wins' in content\n        assert 'losses' in content\n        assert 'draws' in content\n        assert content['wins'] >= 0\n        assert content['losses'] >= 0\n        assert content['draws'] >= 0\n        result2 = run_cli(tmp_path, 'view_score')\n        assert result2.returncode == 0\n        output2 = json.loads(result2.stdout)\n>       assert output2['score'] == content\n               ^^^^^^^^^^^^^^^^\nE       KeyError: 'score'\n\ntests/test_acceptance_01.py:45: KeyError",
+      "source": "qa_generated",
+      "test": "tests/test_acceptance_01.py::test_ac_3_1"
+    },
+    {
+      "message": "def test_ac_4_1_xem_ti_so(*, tmp_path):\n        tmp_path.mkdir(parents=True, exist_ok=True)\n        (tmp_path / 'score.json').touch()\n        result = run_cli(tmp_path, 'view_score')\n        assert result.returncode == 0\n        score_data = json.loads(result.stdout)\n>       assert 'score' in score_data\nE       AssertionError: assert 'score' in {'draws': 0, 'losses': 0, 'wins': 0}\n\ntests/test_acceptance_02.py:12: AssertionError",
+      "source": "qa_generated",
+      "test": "tests/test_acceptance_02.py::test_ac_4_1_xem_ti_so"
+    }
+  ],
+  "candidate_failure_signature": "d11d6b192b5599e6b5322428a6805891c91c907b6995669c11691e36b9b6c2f2",
+  "candidate_source_digest": "949ca5ba5bdcccf626ebe4c04ab59fbd2ce96604558f5f807883ba0b2ad8c79c",
+  "contract_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "cost_latency_source": null,
+  "failure_classes": [
+    {
+      "message": "tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_ac_3_10')\n\n    def test_ac_3_1(tmp_path):\n        input_data = f'keo\\nkeo\\ny\\nkeo\\nn\\n'\n        result = run_cli(tmp_path, 'play', 'keo', input=input_data)\n        assert result.returncode == 0\n        score_file = tmp_path / 'score.json'\n        assert score_file.exists()\n        content = json.loads(score_file.read_text())\n        assert 'wins' in content\n        assert 'losses' in content\n        assert 'draws' in content\n        assert content['wins'] >= 0\n        assert content['losses'] >= 0\n        assert content['draws'] >= 0\n        result2 = run_cli(tmp_path, 'view_score')\n        assert result2.returncode == 0\n        output2 = json.loads(result2.stdout)\n>       assert output2['score'] == content\n               ^^^^^^^^^^^^^^^^\nE       KeyError: 'score'\n\ntests/test_acceptance_01.py:45: KeyError",
+      "source": "qa_generated",
+      "test": "tests/test_acceptance_01.py::test_ac_3_1"
+    },
+    {
+      "message": "def test_ac_4_1_xem_ti_so(*, tmp_path):\n        tmp_path.mkdir(parents=True, exist_ok=True)\n        (tmp_path / 'score.json').touch()\n        result = run_cli(tmp_path, 'view_score')\n        assert result.returncode == 0\n        score_data = json.loads(result.stdout)\n>       assert 'score' in score_data\nE       AssertionError: assert 'score' in {'draws': 0, 'losses': 0, 'wins': 0}\n\ntests/test_acceptance_02.py:12: AssertionError",
+      "source": "qa_generated",
+      "test": "tests/test_acceptance_02.py::test_ac_4_1_xem_ti_so"
+    }
+  ],
+  "failure_repeat_count": 1,
+  "failure_signature": "d11d6b192b5599e6b5322428a6805891c91c907b6995669c11691e36b9b6c2f2",
+  "public_collected": 0,
+  "public_expected": 0,
+  "public_passed": 0,
+  "qa_failed": 2,
+  "qa_generation_call_count": 0,
+  "qa_generation_call_ids": [],
+  "qa_pass_rate": 0.6,
+  "qa_passed": 3,
+  "qa_total": 5,
+  "restored_to_best": false,
+  "result_kind": "test_run",
+  "round": 1,
+  "run_id": null,
+  "schema_version": 1,
+  "source_digest": "949ca5ba5bdcccf626ebe4c04ab59fbd2ce96604558f5f807883ba0b2ad8c79c",
+  "stagnant_failure_streak": 0,
+  "status": "running",
+  "stop_reason": null,
+  "suite_digest": "6a017d566d0719b09b26ea36683ed77897205b78a7fc2c257d390c09a16607bd",
+  "timed_out": false
+}

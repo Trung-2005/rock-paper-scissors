@@ -1,0 +1,90 @@
+{
+  "files": [
+    {
+      "lines": [
+        "from __future__ import annotations",
+        "import random",
+        "from typing import Dict",
+        "",
+        "def play_round(player_choice: str) -> Dict[str, str]:",
+        "    choices = ['keo', 'bua', 'bao']",
+        "    computer_choice = random.choice(choices)",
+        "    result = get_result(player_choice, computer_choice)",
+        "    return {'result': result, 'player': player_choice, 'computer': computer_choice}",
+        "",
+        "def get_result(player_choice: str, computer_choice: str) -> str:",
+        "    if player_choice == computer_choice:",
+        "        return 'hoa'",
+        "    if (player_choice == 'keo' and computer_choice == 'bao') or",
+        "       (player_choice == 'bua' and computer_choice == 'keo') or",
+        "       (player_choice == 'bao' and computer_choice == 'bua'):",
+        "        return 'thang'",
+        "    return 'thua'"
+      ],
+      "module_name": "game_engine",
+      "path": "src/game_engine.py"
+    },
+    {
+      "lines": [
+        "from __future__ import annotations",
+        "import json",
+        "import sys",
+        "import argparse",
+        "from src.game_engine import play_round",
+        "from src.score_manager import load_score, save_score",
+        "",
+        "def main() -> int:",
+        "    parser = argparse.ArgumentParser(description='Chơi kéo búa bao')",
+        "    subparsers = parser.add_subparsers(dest='command')",
+        "    play_parser = subparsers.add_parser('play', help='Chơi một ván')",
+        "    play_parser.add_argument('player_choice', choices=['keo', 'bua', 'bao'], help='Lựa chọn của người chơi')",
+        "    subparsers.add_parser('view_score', help='Xem tỉ số hiện tại')",
+        "    subparsers.add_parser('reset_score', help='Đặt lại tỉ số')",
+        "    args = parser.parse_args()",
+        "    if args.command == 'play':",
+        "        result = play_round(args.player_choice)",
+        "        print(json.dumps({'result': result['result'], 'player': result['player'], 'computer': result['computer']}, ensure_ascii=False))",
+        "        return 0",
+        "    elif args.command == 'view_score':",
+        "        score = load_score()",
+        "        print(json.dumps(score, ensure_ascii=False))",
+        "        return 0",
+        "    elif args.command == 'reset_score':",
+        "        save_score(0, 0, 0)",
+        "        print(json.dumps({'ok': True}, ensure_ascii=False))",
+        "        return 0",
+        "    else:",
+        "        parser.print_help()",
+        "        return 1",
+        "if __name__ == '__main__':",
+        "    sys.exit(main())"
+      ],
+      "module_name": "cli_handler",
+      "path": "src/cli_handler.py"
+    },
+    {
+      "lines": [
+        "from __future__ import annotations",
+        "import json",
+        "from pathlib import Path",
+        "SCORE_FILE = 'score.json'",
+        "",
+        "def save_score(wins: int, losses: int, draws: int) -> None:",
+        "    score_data = {'wins': wins, 'losses': losses, 'draws': draws}",
+        "    with Path(SCORE_FILE).open('w', encoding='utf-8') as f:",
+        "        json.dump(score_data, f, ensure_ascii=False, indent=2)",
+        "",
+        "def load_score() -> dict:",
+        "    if not Path(SCORE_FILE).exists():",
+        "        return {'wins': 0, 'losses': 0, 'draws': 0}",
+        "    with Path(SCORE_FILE).open('r', encoding='utf-8') as f:",
+        "        return json.load(f)"
+      ],
+      "module_name": "score_manager",
+      "path": "src/score_manager.py"
+    }
+  ],
+  "issues": [
+    "src/game_engine.py: SyntaxError dòng 15: invalid syntax"
+  ]
+}

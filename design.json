@@ -1,0 +1,114 @@
+{
+  "endpoints": [
+    {
+      "id": "EP-1",
+      "kind": "cli",
+      "module_name": "cli_handler",
+      "name": "play",
+      "request": [
+        "player_choice"
+      ],
+      "response": [
+        "result",
+        "current_score"
+      ]
+    },
+    {
+      "id": "EP-2",
+      "kind": "cli",
+      "module_name": "cli_handler",
+      "name": "view_score",
+      "request": [],
+      "response": [
+        "score"
+      ]
+    },
+    {
+      "id": "EP-3",
+      "kind": "cli",
+      "module_name": "cli_handler",
+      "name": "reset_score",
+      "request": [],
+      "response": [
+        "ok"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "fields": [
+        {
+          "name": "wins",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "name": "losses",
+          "required": true,
+          "type": "int"
+        },
+        {
+          "name": "draws",
+          "required": true,
+          "type": "int"
+        }
+      ],
+      "name": "GameScore"
+    }
+  ],
+  "modules": [
+    {
+      "depends_on": [],
+      "id": "MOD-1",
+      "implements": [
+        "US-1",
+        "US-2"
+      ],
+      "name": "game_engine",
+      "path": "src/game_engine.py",
+      "public_interface": [
+        "play_round(player_choice: str) -> dict",
+        "get_result(player_choice: str) -> str"
+      ],
+      "responsibility": "Xử lý logic trò chơi, xác định kết quả từng ván và cập nhật tỉ số"
+    },
+    {
+      "depends_on": [],
+      "id": "MOD-2",
+      "implements": [
+        "US-3",
+        "US-4"
+      ],
+      "name": "score_manager",
+      "path": "src/score_manager.py",
+      "public_interface": [
+        "save_score(wins: int, losses: int, draws: int) -> None",
+        "load_score() -> dict"
+      ],
+      "responsibility": "Lưu trữ và truy xuất tỉ số từ file JSON"
+    },
+    {
+      "depends_on": [
+        "game_engine",
+        "score_manager"
+      ],
+      "id": "MOD-3",
+      "implements": [
+        "US-1",
+        "US-5"
+      ],
+      "name": "cli_handler",
+      "path": "src/cli_handler.py",
+      "public_interface": [
+        "main() -> int"
+      ],
+      "responsibility": "Xử lý giao diện dòng lệnh, nhận đầu vào và in kết quả"
+    }
+  ],
+  "summary": "Ứng dụng chơi kéo búa bao bằng dòng lệnh Python, hỗ trợ chơi nhiều ván, lưu tỉ số vào file JSON, xem lịch sử và đặt lại tỉ số.",
+  "tech_stack": {
+    "dependencies": [],
+    "language": "python",
+    "runtime": "3.11"
+  }
+}

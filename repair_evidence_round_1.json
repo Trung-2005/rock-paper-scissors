@@ -1,0 +1,36 @@
+{
+  "commit_sha": "c402c7dc3de7ada046a84cd7a9fbdb78d1bfccb4",
+  "cost_latency_source": null,
+  "fallback_call_ids": [
+    "ui-1797696177-ddb016#repair-1-game_engine",
+    "ui-1797696177-ddb016#repair-1-score_manager",
+    "ui-1797696177-ddb016#repair-1-cli_handler"
+  ],
+  "patch_changed": true,
+  "patch_validated": false,
+  "qa_failure_signature": "c8399b709425218a6b11c2af96d5bc4a0ec2331b0e2132c25e88caf3b8cd0604",
+  "qa_round": 0,
+  "rejected_issues": [
+    "src/game_engine.py: SyntaxError dòng 15: invalid syntax"
+  ],
+  "restore_sha": null,
+  "round": 1,
+  "run_id": null,
+  "schema_version": 1,
+  "source_digest_after_patch": "949ca5ba5bdcccf626ebe4c04ab59fbd2ce96604558f5f807883ba0b2ad8c79c",
+  "source_digest_at_patch_start": "c114f8002cfd11847a2c8f9b703cfe92daba7ca9c346241a2a8df79e4e514209",
+  "source_digest_before_restore": "c114f8002cfd11847a2c8f9b703cfe92daba7ca9c346241a2a8df79e4e514209",
+  "stop_reason": null,
+  "structured_call_attempts": 2,
+  "structured_call_id": "ui-1797696177-ddb016#repair-1",
+  "suite_digest": "6a017d566d0719b09b26ea36683ed77897205b78a7fc2c257d390c09a16607bd",
+  "target_modules": [
+    "src/game_engine.py",
+    "src/score_manager.py",
+    "src/cli_handler.py"
+  ],
+  "written_files": [
+    "src/score_manager.py",
+    "src/cli_handler.py"
+  ]
+}

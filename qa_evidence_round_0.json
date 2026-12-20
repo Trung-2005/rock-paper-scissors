@@ -1,0 +1,78 @@
+{
+  "best_public_passed": 0,
+  "best_qa_pass_rate": 0.2,
+  "best_sha": "14ab567a4613e5fd470e75a3655419a458bf395d",
+  "candidate_failure_classes": [
+    {
+      "message": "tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_ac_1_10')\n\n    def test_ac_1_1(tmp_path):\n        input_data = f'keo\\nbao\\nn\\n'\n        result = run_cli(tmp_path, 'play', 'keo', input=input_data)\n>       assert result.returncode == 0\nE       AssertionError: assert 1 == 0\nE        +  where 1 = CompletedProcess(args=['/usr/local/bin/python3.11', '/work/main.py', 'play', 'keo'], returncode=1, stdout='', stderr='...)\\n                                                                            ~~~~~~^^^^^^^^^\\nKeyError: \\'score\\'\\n').returncode\n\ntests/test_acceptance_01.py:10: AssertionError",
+      "source": "qa_generated",
+      "test": "tests/test_acceptance_01.py::test_ac_1_1"
+    },
+    {
+      "message": "tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_ac_2_10')\n\n    def test_ac_2_1(tmp_path):\n        input_data = f'keo\\nkeo\\ny\\nkeo\\nn\\n'\n        result = run_cli(tmp_path, 'play', 'keo', input=input_data)\n>       assert result.returncode == 0\nE       AssertionError: assert 1 == 0\nE        +  where 1 = CompletedProcess(args=['/usr/local/bin/python3.11', '/work/main.py', 'play', 'keo'], returncode=1, stdout='', stderr='...)\\n                                                                            ~~~~~~^^^^^^^^^\\nKeyError: \\'score\\'\\n').returncode\n\ntests/test_acceptance_01.py:21: AssertionError",
+      "source": "qa_generated",
+      "test": "tests/test_acceptance_01.py::test_ac_2_1"
+    },
+    {
+      "message": "tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_ac_3_10')\n\n    def test_ac_3_1(tmp_path):\n        input_data = f'keo\\nkeo\\ny\\nkeo\\nn\\n'\n        result = run_cli(tmp_path, 'play', 'keo', input=input_data)\n>       assert result.returncode == 0\nE       AssertionError: assert 1 == 0\nE        +  where 1 = CompletedProcess(args=['/usr/local/bin/python3.11', '/work/main.py', 'play', 'keo'], returncode=1, stdout='', stderr='...)\\n                                                                            ~~~~~~^^^^^^^^^\\nKeyError: \\'score\\'\\n').returncode\n\ntests/test_acceptance_01.py:32: AssertionError",
+      "source": "qa_generated",
+      "test": "tests/test_acceptance_01.py::test_ac_3_1"
+    },
+    {
+      "message": "def test_ac_4_1_xem_ti_so(*, tmp_path):\n        tmp_path.mkdir(parents=True, exist_ok=True)\n        (tmp_path / 'score.json').touch()\n        result = run_cli(tmp_path, 'view_score')\n>       assert result.returncode == 0\nE       assert 1 == 0\nE        +  where 1 = CompletedProcess(args=['/usr/local/bin/python3.11', '/work/main.py', 'view_score'], returncode=1, stdout='', stderr='T...\"Expecting value\", s, err.value) from None\\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\\n').returncode\n\ntests/test_acceptance_02.py:10: AssertionError",
+      "source": "qa_generated",
+      "test": "tests/test_acceptance_02.py::test_ac_4_1_xem_ti_so"
+    }
+  ],
+  "candidate_failure_signature": "c8399b709425218a6b11c2af96d5bc4a0ec2331b0e2132c25e88caf3b8cd0604",
+  "candidate_source_digest": "c114f8002cfd11847a2c8f9b703cfe92daba7ca9c346241a2a8df79e4e514209",
+  "contract_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "cost_latency_source": null,
+  "failure_classes": [
+    {
+      "message": "tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_ac_1_10')\n\n    def test_ac_1_1(tmp_path):\n        input_data = f'keo\\nbao\\nn\\n'\n        result = run_cli(tmp_path, 'play', 'keo', input=input_data)\n>       assert result.returncode == 0\nE       AssertionError: assert 1 == 0\nE        +  where 1 = CompletedProcess(args=['/usr/local/bin/python3.11', '/work/main.py', 'play', 'keo'], returncode=1, stdout='', stderr='...)\\n                                                                            ~~~~~~^^^^^^^^^\\nKeyError: \\'score\\'\\n').returncode\n\ntests/test_acceptance_01.py:10: AssertionError",
+      "source": "qa_generated",
+      "test": "tests/test_acceptance_01.py::test_ac_1_1"
+    },
+    {
+      "message": "tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_ac_2_10')\n\n    def test_ac_2_1(tmp_path):\n        input_data = f'keo\\nkeo\\ny\\nkeo\\nn\\n'\n        result = run_cli(tmp_path, 'play', 'keo', input=input_data)\n>       assert result.returncode == 0\nE       AssertionError: assert 1 == 0\nE        +  where 1 = CompletedProcess(args=['/usr/local/bin/python3.11', '/work/main.py', 'play', 'keo'], returncode=1, stdout='', stderr='...)\\n                                                                            ~~~~~~^^^^^^^^^\\nKeyError: \\'score\\'\\n').returncode\n\ntests/test_acceptance_01.py:21: AssertionError",
+      "source": "qa_generated",
+      "test": "tests/test_acceptance_01.py::test_ac_2_1"
+    },
+    {
+      "message": "tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_ac_3_10')\n\n    def test_ac_3_1(tmp_path):\n        input_data = f'keo\\nkeo\\ny\\nkeo\\nn\\n'\n        result = run_cli(tmp_path, 'play', 'keo', input=input_data)\n>       assert result.returncode == 0\nE       AssertionError: assert 1 == 0\nE        +  where 1 = CompletedProcess(args=['/usr/local/bin/python3.11', '/work/main.py', 'play', 'keo'], returncode=1, stdout='', stderr='...)\\n                                                                            ~~~~~~^^^^^^^^^\\nKeyError: \\'score\\'\\n').returncode\n\ntests/test_acceptance_01.py:32: AssertionError",
+      "source": "qa_generated",
+      "test": "tests/test_acceptance_01.py::test_ac_3_1"
+    },
+    {
+      "message": "def test_ac_4_1_xem_ti_so(*, tmp_path):\n        tmp_path.mkdir(parents=True, exist_ok=True)\n        (tmp_path / 'score.json').touch()\n        result = run_cli(tmp_path, 'view_score')\n>       assert result.returncode == 0\nE       assert 1 == 0\nE        +  where 1 = CompletedProcess(args=['/usr/local/bin/python3.11', '/work/main.py', 'view_score'], returncode=1, stdout='', stderr='T...\"Expecting value\", s, err.value) from None\\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\\n').returncode\n\ntests/test_acceptance_02.py:10: AssertionError",
+      "source": "qa_generated",
+      "test": "tests/test_acceptance_02.py::test_ac_4_1_xem_ti_so"
+    }
+  ],
+  "failure_repeat_count": 1,
+  "failure_signature": "c8399b709425218a6b11c2af96d5bc4a0ec2331b0e2132c25e88caf3b8cd0604",
+  "public_collected": 0,
+  "public_expected": 0,
+  "public_passed": 0,
+  "qa_failed": 4,
+  "qa_generation_call_count": 2,
+  "qa_generation_call_ids": [
+    "ui-1797696177-ddb016#qa-gen-1",
+    "ui-1797696177-ddb016#qa-gen-2"
+  ],
+  "qa_pass_rate": 0.2,
+  "qa_passed": 1,
+  "qa_total": 5,
+  "restored_to_best": false,
+  "result_kind": "test_run",
+  "round": 0,
+  "run_id": null,
+  "schema_version": 1,
+  "source_digest": "c114f8002cfd11847a2c8f9b703cfe92daba7ca9c346241a2a8df79e4e514209",
+  "stagnant_failure_streak": 0,
+  "status": "running",
+  "stop_reason": null,
+  "suite_digest": "6a017d566d0719b09b26ea36683ed77897205b78a7fc2c257d390c09a16607bd",
+  "timed_out": false
+}

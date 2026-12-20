@@ -1,0 +1,9 @@
+manifest.json
+meta.json
+infra.json
+qa_report.json
+qa_report_final.json
+qa_report_round_*.json
+__pycache__/
+*.pyc
+.venv/

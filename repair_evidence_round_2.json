@@ -1,0 +1,28 @@
+{
+  "commit_sha": "76db45775462e3723f34920d28d6fc9a31dea6be",
+  "cost_latency_source": null,
+  "fallback_call_ids": [],
+  "patch_changed": true,
+  "patch_validated": true,
+  "qa_failure_signature": "d11d6b192b5599e6b5322428a6805891c91c907b6995669c11691e36b9b6c2f2",
+  "qa_round": 1,
+  "rejected_issues": [],
+  "restore_sha": null,
+  "round": 2,
+  "run_id": null,
+  "schema_version": 1,
+  "source_digest_after_patch": "d632b1f89b6f9b096c683704d906fc69cb1444323394a16ddb9050ef2e6567e2",
+  "source_digest_at_patch_start": "949ca5ba5bdcccf626ebe4c04ab59fbd2ce96604558f5f807883ba0b2ad8c79c",
+  "source_digest_before_restore": "949ca5ba5bdcccf626ebe4c04ab59fbd2ce96604558f5f807883ba0b2ad8c79c",
+  "stop_reason": null,
+  "structured_call_attempts": 1,
+  "structured_call_id": "ui-1797696177-ddb016#repair-2",
+  "suite_digest": "6a017d566d0719b09b26ea36683ed77897205b78a7fc2c257d390c09a16607bd",
+  "target_modules": [
+    "src/score_manager.py",
+    "src/cli_handler.py"
+  ],
+  "written_files": [
+    "src/cli_handler.py"
+  ]
+}

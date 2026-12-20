@@ -1,0 +1,88 @@
+{
+  "assumptions": [
+    "Người dùng nhập đúng cú pháp 'keo', 'bua', 'bao', 'xem tỉ số', 'đặt lại', 'thoát'"
+  ],
+  "non_goals": [
+    "Không hỗ trợ chơi với nhiều người dùng cùng lúc",
+    "Không có giao diện đồ họa"
+  ],
+  "project_name": "OanTuTiCommandLine",
+  "summary": "Ứng dụng chơi kéo búa bao bằng dòng lệnh Python, hỗ trợ chơi nhiều ván, lưu tỉ số vào file JSON, xem lịch sử và đặt lại tỉ số.",
+  "user_stories": [
+    {
+      "acceptance_criteria": [
+        {
+          "description": "Khi người dùng nhập 'keo', 'bua' hoặc 'bao', hệ thống in kết quả và cập nhật tỉ số",
+          "id": "AC-1.1",
+          "priority": "must",
+          "testable_via": "Chạy lệnh python app.py và nhập các lựa chọn"
+        }
+      ],
+      "as_a": "Người chơi",
+      "i_want": "Chọn kéo, búa hoặc bao và nhận kết quả thắng/thua/hoà",
+      "id": "US-1",
+      "so_that": "Tôi có thể chơi một ván và biết kết quả ngay lập tức",
+      "title": "Chơi một ván kéo búa bao"
+    },
+    {
+      "acceptance_criteria": [
+        {
+          "description": "Hệ thống hỏi 'Tiếp tục? (y/n)' sau mỗi ván và tiếp tục nếu nhập 'y'",
+          "id": "AC-2.1",
+          "priority": "must",
+          "testable_via": "Chạy lệnh python app.py và kiểm tra luồng chơi liên tiếp"
+        }
+      ],
+      "as_a": "Người chơi",
+      "i_want": "Tiếp tục chơi nhiều ván mà không cần khởi động lại",
+      "id": "US-2",
+      "so_that": "Tôi có thể chơi nhiều ván liên tiếp cho đến khi chọn thoát",
+      "title": "Chơi nhiều ván liên tiếp"
+    },
+    {
+      "acceptance_criteria": [
+        {
+          "description": "File 'score.json' tồn tại và chứa đúng tỉ số sau mỗi ván",
+          "id": "AC-3.1",
+          "priority": "must",
+          "testable_via": "Kiểm tra nội dung file score.json sau khi chơi"
+        }
+      ],
+      "as_a": "Người chơi",
+      "i_want": "Tỉ số thắng/thua/hoà được lưu vào file JSON sau mỗi ván",
+      "id": "US-3",
+      "so_that": "Tôi có thể xem lại tỉ số sau khi thoát",
+      "title": "Lưu tỉ số vào file JSON"
+    },
+    {
+      "acceptance_criteria": [
+        {
+          "description": "Lệnh 'xem tỉ số' in ra tỉ số từ file JSON",
+          "id": "AC-4.1",
+          "priority": "must",
+          "testable_via": "Chạy lệnh python app.py và nhập 'xem tỉ số'"
+        }
+      ],
+      "as_a": "Người chơi",
+      "i_want": "Xem tỉ số thắng/thua/hoà hiện tại",
+      "id": "US-4",
+      "so_that": "Tôi có thể biết được thành tích chơi game",
+      "title": "Xem lịch sử tỉ số"
+    },
+    {
+      "acceptance_criteria": [
+        {
+          "description": "Lệnh 'đặt lại' xóa tỉ số trong file JSON",
+          "id": "AC-5.1",
+          "priority": "must",
+          "testable_via": "Chạy lệnh python app.py và nhập 'đặt lại'"
+        }
+      ],
+      "as_a": "Người chơi",
+      "i_want": "Đặt lại tỉ số về 0-0-0",
+      "id": "US-5",
+      "so_that": "Tôi có thể bắt đầu lại từ đầu",
+      "title": "Đặt lại tỉ số"
+    }
+  ]
+}
