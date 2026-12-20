@@ -1,0 +1,16 @@
+.git
+.github
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.venv
+tests
+manifest.json
+meta.json
+infra.json
+design.json
+specs.json
+qa_*.json
+repair_*.json
+score.json
